@@ -29,6 +29,7 @@ define Package/vlmcsd
 	SECTION:=net
 	CATEGORY:=Network
 	TITLE:=KMS Emulator in C
+	DEPENDS:=+libpthread
 endef
 
 define Package/vlmcsd/description
