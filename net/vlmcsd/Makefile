@@ -48,14 +48,14 @@ define Package/vlmcsd/install
 	$(INSTALL_BIN) ./files/vlmcsd.init $(1)/etc/init.d/vlmcsd
 
 	$(INSTALL_DIR) $(1)/etc/config
-	$(INSTALL_BIN) ./files/vlmcsd.conf $(1)/etc/config/vlmcsd
+	$(INSTALL_CONF) ./files/vlmcsd.conf $(1)/etc/config/vlmcsd
 
 	$(INSTALL_DIR) $(1)/usr/share/vlmcsd
 	# https://github.com/kankerdev/vlmcsd/commit/88818956e9e476bbff1797888b3367bd57181a05
-	$(INSTALL_BIN) ./files/vlmcsd.kmd $(1)/usr/share/vlmcsd/
+	$(INSTALL_DATA) ./files/vlmcsd.kmd $(1)/usr/share/vlmcsd/
 
 	$(INSTALL_DIR) $(1)/etc/vlmcsd
-	$(INSTALL_BIN) $(PKG_BUILD_DIR)/etc/vlmcsd.ini $(1)/etc/vlmcsd/
+	$(INSTALL_DATA) $(PKG_BUILD_DIR)/etc/vlmcsd.ini $(1)/etc/vlmcsd/
 endef
 
 $(eval $(call BuildPackage,vlmcsd))
