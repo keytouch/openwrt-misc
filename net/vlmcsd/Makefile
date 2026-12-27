@@ -36,6 +36,10 @@ define Package/vlmcsd/description
 	Windows KMS Emulator written in C.
 endef
 
+define Package/vlmcsd/conffiles
+/etc/config/vlmcsd
+endef
+
 define Build/Compile
 	$(call Build/Compile/Default)
 	$(SED) 's,^\s*;\s*KmsData\s*=.*$$$$,KmsData=/usr/share/vlmcsd/vlmcsd.kmd,' $(PKG_BUILD_DIR)/etc/vlmcsd.ini
